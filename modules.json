@@ -1,0 +1,68 @@
+[
+  {
+    "id": "daily-accounting",
+    "name": "Daily Accounting",
+    "bn": "দৈনিক হিসাব",
+    "frequency": "Daily"
+  },
+  {
+    "id": "month-end-closing",
+    "name": "Month-End Closing",
+    "bn": "মাসিক ক্লোজিং",
+    "frequency": "Monthly"
+  },
+  {
+    "id": "quarter-end-closing",
+    "name": "Quarter-End Closing",
+    "bn": "ত্রৈমাসিক ক্লোজিং",
+    "frequency": "Quarterly"
+  },
+  {
+    "id": "year-end-closing",
+    "name": "Year-End Closing",
+    "bn": "বার্ষিক ক্লোজিং",
+    "frequency": "Annually"
+  },
+  {
+    "id": "internal-control",
+    "name": "Internal Control",
+    "bn": "অভ্যন্তরীণ নিয়ন্ত্রণ",
+    "frequency": "Quarterly"
+  },
+  {
+    "id": "income-tax",
+    "name": "Income Tax Compliance",
+    "bn": "আয়কর কমপ্লায়েন্স",
+    "frequency": "Custom"
+  },
+  {
+    "id": "vat-compliance",
+    "name": "VAT Compliance",
+    "bn": "ভ্যাট কমপ্লায়েন্স",
+    "frequency": "Custom"
+  },
+  {
+    "id": "legal-compliance",
+    "name": "Corporate Legal Compliance",
+    "bn": "কর্পোরেট লিগ্যাল কমপ্লায়েন্স",
+    "frequency": "Custom"
+  },
+  {
+    "id": "audit-preparation",
+    "name": "Audit Preparation",
+    "bn": "অডিট প্রস্তুতি",
+    "frequency": "Annually"
+  },
+  {
+    "id": "financial-reporting",
+    "name": "Financial Reporting",
+    "bn": "ফাইন্যান্সিয়াল রিপোর্টিং",
+    "frequency": "Annually"
+  },
+  {
+    "id": "transaction-verification",
+    "name": "Transaction Verification",
+    "bn": "লেনদেন যাচাই",
+    "frequency": "One-time"
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ref-1",
+    "title": "NBR \u2013 Income Tax Acts",
+    "url": "https://nbr.gov.bd/regulations/acts/income-tax-acts/eng",
+    "subject": "Income tax",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": ""
+  },
+  {
+    "id": "ref-2",
+    "title": "NBR \u2013 VAT Rules",
+    "url": "https://nbr.gov.bd/regulations/rules/vat-rules",
+    "subject": "VAT",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": "2026-12-12"
+  },
+  {
+    "id": "ref-3",
+    "title": "NBR \u2013 VAT Acts",
+    "url": "https://nbr.gov.bd/regulations/acts/vat-acts/eng/contents/eng",
+    "subject": "VAT",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": "2026-12-12"
+  },
+  {
+    "id": "ref-4",
+    "title": "NBR \u2013 VAT General Orders",
+    "url": "https://nbr.gov.bd/regulations/gos/vat-gos/",
+    "subject": "VAT",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": "2026-12-12"
+  },
+  {
+    "id": "ref-5",
+    "title": "NBR \u2013 VAT FAQ (background; verify against current law)",
+    "url": "https://nbr.gov.bd/faq/vat-faq/eng",
+    "subject": "VAT",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": "2026-12-12"
+  },
+  {
+    "id": "ref-6",
+    "title": "RJSC \u2013 Official FAQ",
+    "url": "https://ebrs.roc.gov.bd/public/faqs",
+    "subject": "Corporate law",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": "2026-12-12"
+  },
+  {
+    "id": "ref-7",
+    "title": "Bangladesh Laws",
+    "url": "https://bdlaws.minlaw.gov.bd/",
+    "subject": "Legislation",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": ""
+  },
+  {
+    "id": "ref-8",
+    "title": "IFRS Foundation \u2013 Issued Standards",
+    "url": "https://www.ifrs.org/issued-standards/",
+    "subject": "Reporting",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": "2026-12-12"
+  },
+  {
+    "id": "ref-9",
+    "title": "IFRS 18 \u2013 Project and effective date",
+    "url": "https://www.ifrs.org/projects/completed-projects/2024/primary-financial-statements/",
+    "subject": "Reporting",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": "2026-12-12"
+  },
+  {
+    "id": "ref-10",
+    "title": "Bangladesh Bank",
+    "url": "https://www.bb.org.bd/",
+    "subject": "Other regulator",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": ""
+  },
+  {
+    "id": "ref-11",
+    "title": "BSEC",
+    "url": "https://sec.gov.bd/",
+    "subject": "Other regulator",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": ""
+  },
+  {
+    "id": "ref-12",
+    "title": "BIDA",
+    "url": "https://bida.gov.bd/",
+    "subject": "Other regulator",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": ""
+  },
+  {
+    "id": "ref-13",
+    "title": "NGO Affairs Bureau",
+    "url": "https://ngoab.gov.bd/",
+    "subject": "Other regulator",
+    "verification": "Source directory; confirm current provision",
+    "lastChecked": ""
+  }
+]
