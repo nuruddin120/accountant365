@@ -1,8 +1,9 @@
-// Replace the placeholder values with your Firebase Web App configuration.
-// Firebase Web App config is public client configuration, NOT a service-account key.
+// Configured Firebase Web App public client configuration.
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+  "apiKey": "AIzaSyBrlzOpEtQ1ZbqaoHfA_VbblRNhmyS5B4Q",
+  "authDomain": "accountant360-bd.firebaseapp.com",
+  "projectId": "accountant360-bd",
+  "storageBucket": "accountant360-bd.firebasestorage.app",
+  "messagingSenderId": "519279967211",
+  "appId": "1:519279967211:web:8db4efdafcb80e8e5fb7ae"
 };

@@ -7,10 +7,10 @@
 - Source comparison: all public accounting checklist JSON files retained unchanged.
 
 ## Not verified in a live Firebase project
-Actual email delivery, registration, verification, password reset, Firebase SDK network loading, Firestore writes/reads/listeners, published security rules, and deployed Vercel UI have not been tested against your project. The environment has no access to Firebase CDN, and no user project configuration or credentials were provided. Unit tests for snapshot logic are not evidence of actual security-rule enforcement. Run the following acceptance tests before sharing publicly.
+Actual email delivery, registration, verification, password reset, Firebase SDK network loading, Firestore writes/reads/listeners, published security rules, and deployed Vercel UI have not been tested against your project. The supplied public web configuration is now embedded; live Firebase access and deployed UI have not been verified. Unit tests for snapshot logic are not evidence of actual security-rule enforcement. Run the following acceptance tests before sharing publicly.
 
 ## Manual acceptance checklist
-1. With placeholders, setup page appears. After valid config and deployment, login page appears.
+1. This configured package should display the login page after deployment. Confirm the Firebase SDK loads and no setup error is displayed.
 2. Register Account A, verify email via Firebase link, open workspace. Unverified user must not access private records. Test bad password and forgot-password flow.
 3. Create and complete a task, create a custom checklist, enable a reminder, edit settings, and wait for Cloud synced. Sign out; no prior personal records should be visible. Sign in on another browser/device; verify all changes.
 4. Register independent Account B and verify. Account B should start empty and must not see Account A's data. In Firebase Rules Playground/emulator test unauthenticated reads and writes, unverified user reads/writes, Account B attempting to read/write Account A's UID, and Account A reading/writing its own UID. Use test docs matching the shape in firestore.rules and server timestamp for writes. Confirm denied cases; never leave test-mode rules active.

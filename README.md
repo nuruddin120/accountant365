@@ -6,7 +6,7 @@ All 681 original checklist templates and 11 modules are retained. This flat-file
 
 On your currently working website, open Settings > Download JSON and keep the file safely. Do not clear the browser or delete the old site until the new cloud account has imported and verified the records. If the new deployment uses the same domain, the old local workspace can also be explicitly imported via Settings > Import previous local workspace. It is never uploaded automatically or erased. A new Vercel domain requires the JSON backup method.
 
-## 2. Create a free Firebase project (one time)
+## 2. Firebase setup (already performed; verify the published rules if necessary)
 
 1. Open https://console.firebase.google.com/ and choose Create a project. Name it `accountant360-bd` (the project ID may be different). Google Analytics is optional and not needed. Keep the Spark plan; do not enable billing if you want free-only operation.
 2. In Project Overview, click the Web app icon `</>` (Add app). Register an app, e.g. Accountant360 BD. Do not enable Firebase Hosting; you use Vercel. Copy the Web App configuration object from the SDK setup screen or Project settings > General > Your apps > SDK setup and configuration > Config.
@@ -18,18 +18,7 @@ On your currently working website, open Settings > Download JSON and keep the fi
 ## 3. Upload and configure on GitHub
 
 1. Extract the ZIP and upload **all files inside** it to the root of your repository. No src/public folders are required. Do not upload the ZIP itself. If using your existing repository, replace the matching files and add the new files; do not remove your old site before backing up.
-2. Open `cloud-config.js` in GitHub and click Edit (pencil). Replace the placeholder configuration with the Firebase Web App configuration from step 2. Example format (use YOUR values):
-
-```js
-export const firebaseConfig = {
-  apiKey: "YOUR_ACTUAL_WEB_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_ACTUAL_APP_ID"
-};
-```
-
-You may paste the additional fields (`storageBucket`, `messagingSenderId`, etc.) from the provided Firebase config as well. The Web App config is public client configuration, not an administrator credential. **Never** upload a service-account JSON file, private key or user password to GitHub. Commit the file. If placeholders remain, the site deliberately shows a setup-required page rather than allowing unsecured use.
+2. `cloud-config.js` is already configured for Firebase project `accountant360-bd` using the supplied Web App configuration. No manual editing is required. Commit all files, including this configured file. The Web App configuration is public client configuration, not an administrator credential. Never upload service-account JSON, private keys or passwords.
 
 ## 4. Deploy through Vercel
 
