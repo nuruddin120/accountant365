@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {splitSnapshot,digest,validateHead,planChanges,ConflictError,MAX_BYTES,CHUNK_CHARS} from './cloud-model.js';
+test('large snapshot can round-trip without splitting Unicode surrogate pairs',()=>{const text='a'.repeat(CHUNK_CHARS-1)+'😀'+'বাংলা'.repeat(100000);const chunks=splitSnapshot(text);assert.equal(chunks.join(''),text);assert.ok(chunks.length>1);assert.equal(chunks[0].length,CHUNK_CHARS-1);for(const chunk of chunks)assert.ok(chunk.length<=CHUNK_CHARS);});
+test('snapshot byte limit rejects large payloads',()=>{assert.throws(()=>splitSnapshot('a'.repeat(MAX_BYTES+1)),/6 MiB/);assert.ok(splitSnapshot('a'.repeat(MAX_BYTES)).length<=64);});
+test('SHA-256 checksums deterministic and detect edits',async()=>{assert.equal(await digest('abc'),'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');assert.notEqual(await digest('abC'),await digest('abc'));});
+test('unchanged chunks not written; obsolete chunks removed',()=>{assert.deepEqual(planChanges(['a','b','c'],['a','x']),{write:[1],remove:[2]});assert.deepEqual(planChanges([],['a']),{write:[0],remove:[]});assert.deepEqual(planChanges(['a'],['a']),{write:[],remove:[]});});
+test('invalid metadata rejected and conflict identified',()=>{assert.throws(()=>validateHead({revision:1,hashes:['not-a-hash']}));assert.throws(()=>validateHead({revision:0,hashes:['a'.repeat(64)]}));assert.equal(validateHead({revision:1,hashes:['a'.repeat(64)]}).revision,1);assert.equal(new ConflictError().name,'ConflictError');});

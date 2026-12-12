@@ -1,1 +1,14 @@
-{"name":"accountant360-bd","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","dev":"node serve.mjs","test":"node --test"},"engines":{"node":">=20"}}
+{
+  "name": "accountant360-bd",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

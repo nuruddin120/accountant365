@@ -1,15 +1,21 @@
-# Test record
-- `node --check src/app.js` — passed (syntax).
-- `npm run build` — passed; verified 681 unique checklist IDs across 11 modules.
-- `npm test` — seven automated tests covering month-end/leap-year recurrence, independent completed records and duplicate prevention, missed recurrence catch-up, dashboard/overdue math, backup validation/merge, calendar UTC and CSV escaping, and unverified statutory dates.
-- Local HTTP server returned the index successfully using curl. Chromium navigation was blocked by administrator policy in this environment; full UI testing was not performed. Vercel deployment, external calendar app imports, browser notification permission and PWA behavior have not been verified.
+# Accountant360 BD 2.0 — test report
 
-## Manual smoke test after deployment
-1. Dashboard initially zero; navigate all 18 main sections. Open Month-End Closing > Cash & Bank, expand a guidance item, generate the 10-task subcategory for a chosen month. Verify dashboard total is 10.
-2. Complete, edit, duplicate and archive a task; reload and check persistence. Restore archived task. Filter by status and priority, test CSV and print.
-3. Create a custom checklist and new task; duplicate it to a new period. Verify originals remain. Select Fixed Asset Purchase in Transaction Verification and generate a separate record.
-4. Add monthly repeating task with 31 January due date, complete it, confirm next date is end of February; complete again and confirm March 31. Check no duplicates on reload.
-5. Open Calendar and check day/week/month/agenda navigation, select a date in 2026 or 2027, edit a scheduled task and export .ics. Open the file in a calendar and check timezone and alarm.
-6. Add a reminder due now, confirm in-app notice; test snooze and browser permission. Configure a calendar notification independently for reminders when closed.
-7. Export backup, create additional task, merge backup (existing records remain), then replace from backup with confirmation. Try invalid JSON and confirm rejection.
-8. Switch dark mode, Bangla navigation, narrow viewport; test keyboard focus and offline reload after service worker activation. Check legal templates display Requires Verification and no statutory deadlines by default.
+## Verified locally
+- `npm run build` succeeds, copies the flat frontend and cloud modules into dist, retains 681 unique templates across 11 modules.
+- `npm test`: 12 tests pass (7 existing accounting/recurrence/calendar/backup/template checks and 5 new cloud-model checks: Unicode chunk round trip, byte limit, checksum, changed/deleted chunk plan and metadata/conflict error validation).
+- `node --check` validates application and cloud JavaScript syntax.
+- Source comparison: all public accounting checklist JSON files retained unchanged.
+
+## Not verified in a live Firebase project
+Actual email delivery, registration, verification, password reset, Firebase SDK network loading, Firestore writes/reads/listeners, published security rules, and deployed Vercel UI have not been tested against your project. The environment has no access to Firebase CDN, and no user project configuration or credentials were provided. Unit tests for snapshot logic are not evidence of actual security-rule enforcement. Run the following acceptance tests before sharing publicly.
+
+## Manual acceptance checklist
+1. With placeholders, setup page appears. After valid config and deployment, login page appears.
+2. Register Account A, verify email via Firebase link, open workspace. Unverified user must not access private records. Test bad password and forgot-password flow.
+3. Create and complete a task, create a custom checklist, enable a reminder, edit settings, and wait for Cloud synced. Sign out; no prior personal records should be visible. Sign in on another browser/device; verify all changes.
+4. Register independent Account B and verify. Account B should start empty and must not see Account A's data. In Firebase Rules Playground/emulator test unauthenticated reads and writes, unverified user reads/writes, Account B attempting to read/write Account A's UID, and Account A reading/writing its own UID. Use test docs matching the shape in firestore.rules and server timestamp for writes. Confirm denied cases; never leave test-mode rules active.
+5. Simultaneous changes: use A in two browsers. Edit different tasks nearly simultaneously before the other browser refreshes. At least one stale write should be rejected if both start from same revision; cloud data must not be silently overwritten. Save a local JSON backup of unsaved changes, reload and resolve manually.
+6. Network disconnect while signed in: change a task, check unsaved/error status. Reconnect, retry and wait for synced; do not close while changes are pending. Confirm reload preserves last confirmed cloud version.
+7. Restore an old valid backup using Merge/Replace and verify counts, dates, notes and settings. Try invalid backup, ensure it does not replace data. Check recurrence, calendar export and reports.
+8. Try larger generated checklist batches. Check Usage in Firestore. Confirm the 6 MiB app cap warns without replacing existing cloud data.
+9. Confirm the new Vercel production URL loads, the mobile layout is usable, and the latest commit was deployed. Do not expose publicly until authentication and rule isolation are verified.
